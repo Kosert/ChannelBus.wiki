@@ -1,0 +1,26 @@
+
+Last event of each type is retained in the channel by default. When a new receiver subscribes to this event type, its callback is immediately called with the retained event instance.
+If you don't want to retain events, there are a few ways to alter this behaviour.
+
+## Post without retaining
+`ChannelBus.post` takes an additional `retain` Boolean parameter which is `true` by default.
+If you pass `false` the channel will be cleared after dispatching this event.
+```kotlin
+GlobalBus.post(MyEvent(), retain = false)
+```
+
+## Subscribe skipping retained event
+All subscribe methods also take an additional `skipRetained` Boolean parameter which is `false` by default.
+If set to `true`, callback will not be called for event retained in the channel.
+Use this method if you don't want the immediate callback but still wish for the channel to retain events.
+```kotlin
+receiver.subscribe(skipRetained = true) { event: MyEvent ->
+   
+}
+```
+
+## Manually remove retained event
+If your event's data became obsolete, you can manually remove it from its channel.
+```kotlin
+GlobalBus.dropEvent(MyEvent::class.java)
+```
