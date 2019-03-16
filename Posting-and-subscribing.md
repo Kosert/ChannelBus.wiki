@@ -1,5 +1,3 @@
-# Posting and subscribing
-
 ## Posting
 
 To post new event you need an instance of `ChannelBus`. This library provides a simple singleton implementation of `ChannelBus` called `GlobalBus`.
